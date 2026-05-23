@@ -564,6 +564,13 @@ function buildParams(
 		(params as any).enable_thinking = !!options?.reasoningEffort;
 	} else if (compat.thinkingFormat === "qwen" && model.reasoning) {
 		(params as any).enable_thinking = !!options?.reasoningEffort;
+		if (options?.reasoningEffort) {
+			const mappedLevel = model.thinkingLevelMap?.[options.reasoningEffort] ?? options.reasoningEffort;
+			const budget = typeof mappedLevel === "string" ? Number(mappedLevel) : mappedLevel;
+			if (Number.isFinite(budget)) {
+				(params as any).thinking_budget = budget;
+			}
+		}
 	} else if (compat.thinkingFormat === "qwen-chat-template" && model.reasoning) {
 		(params as any).chat_template_kwargs = {
 			enable_thinking: !!options?.reasoningEffort,
